@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biodata Maker</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f4f8;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #0077b6;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    form, .biodata-output {
+      background: white;
+      padding: 20px;
+      margin: 10px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+
+    form h2, .biodata-output h2 {
+      text-align: center;
+      color: #0077b6;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    button {
+      background: #0077b6;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin-top: 15px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #005f87;
+    }
+
+    .biodata-output {
+      display: none;
+    }
+
+    .biodata-output p {
+      line-height: 1.6;
+      border-bottom: 1px solid #eee;
+      padding: 6px 0;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 10px;
+      font-size: 13px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Biodata Maker</h1>
+  </header>
+
+  <main>
+    <form id="biodataForm">
+      <h2>Enter Your Details</h2>
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" required>
+
+      <label for="gender">Gender:</label>
+      <select id="gender" required>
+        <option value="">-- Select --</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+
+      <label for="phone">Phone:</label>
+      <input type="tel" id="phone" required>
+
+      <label for="address">Address:</label>
+      <textarea id="address" rows="2"></textarea>
+
+      <label for="education">Education:</label>
+      <textarea id="education" rows="2"></textarea>
+
+      <label for="skills">Skills:</label>
+      <textarea id="skills" rows="2"></textarea>
+
+      <label for="hobbies">Hobbies:</label>
+      <textarea id="hobbies" rows="2"></textarea>
+
+      <button type="submit">Generate Biodata</button>
+    </form>
+
+    <div class="biodata-output" id="biodataOutput">
+      <h2>Biodata</h2>
+      <div id="outputContent"></div>
+    </div>
+  </main>
+
+  <div class="footer">
+    <p>Made with ❤️ using HTML, CSS & JavaScript</p>
+  </div>
+
+  <script>
+    const form = document.getElementById('biodataForm');
+    const outputSection = document.getElementById('biodataOutput');
+    const outputContent = document.getElementById('outputContent');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const dob = document.getElementById('dob').value;
+      const gender = document.getElementById('gender').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+      const education = document.getElementById('education').value;
+      const skills = document.getElementById('skills').value;
+      const hobbies = document.getElementById('hobbies').value;
+
+      outputContent.innerHTML = `
+        <p><strong>Full Name:</strong> ${name}</p>
+        <p><strong>Date of Birth:</strong> ${dob}</p>
+        <p><strong>Gender:</strong> ${gender}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Phone:</strong> ${phone}</p>
+        <p><strong>Address:</strong> ${address}</p>
+        <p><strong>Education:</strong> ${education}</p>
+        <p><strong>Skills:</strong> ${skills}</p>
+        <p><strong>Hobbies:</strong> ${hobbies}</p>
+      `;
+
+      outputSection.style.display = 'block';
+      outputSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
